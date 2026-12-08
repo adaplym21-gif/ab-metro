@@ -180,7 +180,7 @@ function setSig(n,d){S.num=clamp(+n||4,1,16);S.den=+d||4;sync();persist();}
 let curTab='metronome';
 function showTab(k){curTab=k;$$('.tab').forEach(x=>x.classList.toggle('on',x.id===k));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
  if(k==='presets')listPresets();if(k==='history')listHistory();if(k==='training')showLevels();}
-$('#nav').onclick=e=>{const k=e.target.dataset.t;if(k)showTab(k);};
+$('#nav').onclick=e=>{const button=e.target.closest('button[data-t]');if(button)showTab(button.dataset.t);};
 $('#s-lang').onchange=e=>{S.lang=e.target.value;applyLang();persist();};
 $('#s-theme').onchange=e=>{if(e.target.value==='custom')S.theme.c={...themeColors()};S.theme.name=e.target.value;applyTheme();syncTheme();persist();};
 ['accent','bg','panel','text'].forEach(k=>$('#c-'+k).oninput=e=>{S.theme.c={...themeColors(),[k]:e.target.value};S.theme.name='custom';$('#s-theme').value='custom';applyTheme();persist();});
