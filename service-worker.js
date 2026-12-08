@@ -1,4 +1,4 @@
-const C='profi-v5';
+const C='profi-v6';
 const F=['./','index.html','style.css','script.js','manifest.json','assets/icon-180.png','assets/icon-192.png','assets/icon-512.png'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(C).then(c=>c.addAll(F)));

@@ -23,13 +23,15 @@ function noteSvg(k){
 }
 const SIGS=['1/4','2/4','3/4','4/4','5/4','6/4','7/4','8/4','9/8','12/8'];
 const SOUNDS={click:'Classic Click',wood:'Woodblock',digital:'Digital Click',rim:'Rimshot',cow:'Cowbell',hat:'Hi-Hat',snare:'Snare',kick:'Kick'};
-const ICON={metronome:'<path d="M8 21h8l-2.5-16h-3z"/><path d="M12 17l4-9"/>',training:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',patterns:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',presets:'<path d="M6 4h12v17l-6-4-6 4z"/>',history:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',settings:'<path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'};
+const ICON={metronome:'<path d="M8 21h8l-2.5-16h-3z"/><path d="M12 17l4-9"/>',training:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',patterns:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',presets:'<path d="M6 4h12v17l-6-4-6 4z"/>',songs:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',history:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',settings:'<path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'};
 const THEMES={graphite:{bg:'#000000',panel:'#171717',text:'#ffffff',accent:'#ff0000'},black:{bg:'#000000',panel:'#121212',text:'#ffffff',accent:'#ff0000'},light:{bg:'#f0f0f0',panel:'#ffffff',text:'#1a1a1a',accent:'#e00000'}};
 const DEF={glass:true,lang:/^cs/i.test(navigator.language)?'cs':'en',theme:{name:'graphite',c:{...THEMES.graphite}},bpm:120,num:4,den:4,sub:'quarter',pattern:[1],vol:{master:.8,accent:1,sub:.6},snd:{first:'click',beat:'wood',sub:'digital'},countIn:0,
  tapN:4,anim:true,auto:true};
 let S=Object.assign(structuredClone(DEF),LS('pm.state',{}));
 let T={active:false};
 const I18N={en:{n_metronome:'METRONOME',n_training:'TRAINING',n_patterns:'PATTERNS',n_presets:'PRESETS',n_history:'HISTORY',n_settings:'SETTINGS',s_stop:'STOPPED',s_play:'PLAYING',s_pause:'PAUSED',s_count:'COUNT-IN',start:'START',stop:'STOP',pause:'PAUSE',resume:'RESUME',tap:'TAP',bar:'Bar',lbl_sig:'Time signature',lbl_custom:'Custom',lbl_countin:'Count-in bars',lbl_mode:'Mode',m_steps:'Tempo Trainer',m_ramp:'Ramp',m_pyr:'Pyramid',lbl_tstart:'Start BPM',lbl_ttarget:'Target / Max BPM',lbl_tinc:'Step BPM',lbl_tevery:'Change every',lbl_tunit:'Unit',u_bars:'bars',u_sec:'seconds',lbl_treps:'Repetitions',lbl_tdur:'Ramp length (s)',lbl_tcount:'Count-in',tstart:'START TRAINING',tstop:'STOP',idle:'Idle',finished:'Finished',stopped:'Stopped',next:'next change',left:'left',p_help:'Tap a step: off → on → accent. Applies to every beat.',pprev:'PREVIEW ▶/■',psave:'SAVE PATTERN',load:'LOAD',dup:'DUP',ren:'RENAME',category:'CATEGORY',del:'DEL',pr_save:'SAVE CURRENT AS PRESET',hclear:'CLEAR HISTORY',h_done:'✔ Completed',h_int:'✖ Interrupted',h_none:'No sessions yet',h_start:'Start',h_max:'Highest',h_target:'Target',p_name:'Pattern name',pr_name:'Preset name',new_name:'New name',c_del:'Delete preset?',c_hist:'Clear history?',c_reset:'Reset all settings?',h_audio:'SOUND',lbl_master:'Master volume',lbl_accentv:'Accent volume',lbl_subv:'Subdivision volume',lbl_first:'First beat sound',lbl_beat:'Beat sound',lbl_subs:'Subdivision sound',lbl_tap:'Tap tempo averaging (taps)',lbl_glass:'Liquid Glass',lbl_anim:'Animations',lbl_auto:'Auto-save',lbl_dbpm:'Default BPM',sreset:'RESET SETTINGS',h_look:'APPEARANCE',lbl_lang:'Language',lbl_theme:'Theme',th_graphite:'Graphite',th_black:'Black',th_light:'Light',th_custom:'Custom',lbl_cacc:'Accent color',lbl_cbg:'Background',lbl_cpanel:'Panels',lbl_ctext:'Text',snd_click:'Classic Click',snd_wood:'Woodblock',snd_digital:'Digital Click',snd_rim:'Rimshot',snd_cow:'Cowbell',snd_hat:'Hi-Hat',snd_snare:'Snare',snd_kick:'Kick',sh_quarter:'1/4',sh_eighth:'1/8',sh_eighthTrip:'1/8 triplet',sh_sixteenth:'1/16',sh_sixteenthTrip:'1/16 triplet',sh_thirtySecond:'1/32',sh_quint:'quintuplet',sh_sext:'sextuplet'},cs:{n_metronome:'METRONOM',n_training:'TRÉNINK',n_patterns:'VZORY',n_presets:'PŘEDVOLBY',n_history:'HISTORIE',n_settings:'NASTAVENÍ',s_stop:'ZASTAVENO',s_play:'HRAJE',s_pause:'POZASTAVENO',s_count:'NÁSTUP',start:'START',stop:'STOP',pause:'PAUZA',resume:'POKRAČOVAT',tap:'TAP',bar:'Takt',lbl_sig:'Taktové označení',lbl_custom:'Vlastní',lbl_countin:'Nástup (počet taktů)',lbl_mode:'Režim',m_steps:'Tempo trenér',m_ramp:'Plynulá změna',m_pyr:'Pyramida',lbl_tstart:'Počáteční BPM',lbl_ttarget:'Cílové / max. BPM',lbl_tinc:'Krok BPM',lbl_tevery:'Změna každých',lbl_tunit:'Jednotka',u_bars:'taktů',u_sec:'sekund',lbl_treps:'Opakování',lbl_tdur:'Délka změny (s)',lbl_tcount:'Nástup',tstart:'SPUSTIT TRÉNINK',tstop:'STOP',idle:'Nečinný',finished:'Dokončeno',stopped:'Zastaveno',next:'další změna',left:'zbývá',p_help:'Klepni na krok: vypnuto → zapnuto → akcent. Platí pro každou dobu.',pprev:'NÁHLED ▶/■',psave:'ULOŽIT VZOR',load:'NAČÍST',dup:'KOPIE',ren:'PŘEJMENOVAT',category:'KATEGORIE',del:'SMAZAT',pr_save:'ULOŽIT AKTUÁLNÍ JAKO PŘEDVOLBU',hclear:'SMAZAT HISTORII',h_done:'✔ Dokončeno',h_int:'✖ Přerušeno',h_none:'Zatím žádné tréninky',h_start:'Začátek',h_max:'Nejvyšší',h_target:'Cíl',p_name:'Název vzoru',pr_name:'Název předvolby',new_name:'Nový název',c_del:'Smazat předvolbu?',c_hist:'Smazat historii?',c_reset:'Obnovit všechna nastavení?',h_audio:'ZVUK',lbl_master:'Hlavní hlasitost',lbl_accentv:'Hlasitost akcentu',lbl_subv:'Hlasitost subdivizí',lbl_first:'Zvuk první doby',lbl_beat:'Zvuk doby',lbl_subs:'Zvuk subdivize',lbl_tap:'Tap tempo – průměr z (klepnutí)',lbl_glass:'Liquid Glass',lbl_anim:'Animace',lbl_auto:'Automatické ukládání',lbl_dbpm:'Výchozí BPM',sreset:'OBNOVIT NASTAVENÍ',h_look:'VZHLED',lbl_lang:'Jazyk',lbl_theme:'Motiv',th_graphite:'Grafit',th_black:'Černý',th_light:'Světlý',th_custom:'Vlastní',lbl_cacc:'Barva akcentu',lbl_cbg:'Pozadí',lbl_cpanel:'Panely',lbl_ctext:'Text',snd_click:'Klasické cvaknutí',snd_wood:'Woodblock',snd_digital:'Digitální klik',snd_rim:'Rimshot',snd_cow:'Kravský zvonec',snd_hat:'Hi-hat',snd_snare:'Snare',snd_kick:'Kopák',sh_quarter:'1/4',sh_eighth:'1/8',sh_eighthTrip:'1/8 triol',sh_sixteenth:'1/16',sh_sixteenthTrip:'1/16 triol',sh_thirtySecond:'1/32',sh_quint:'kvintol',sh_sext:'sextol'}};
+Object.assign(I18N.en,{n_songs:'SONGS',song_workspace:'PROJECT LIBRARY',song_count_label:'saved songs',song_editor:'SONG DETAILS',song_title:'Title',song_artist:'Artist',song_notes:'Notes',song_current:'CURRENT METRONOME SETUP',song_save:'SAVE SONG',song_update:'UPDATE SONG',song_new:'NEW SONG',song_storage:'Songs are saved in this browser on this device.',song_library:'LIBRARY',song_hint:'Load a song to restore its tempo and rhythm setup.',song_search_label:'Search',song_search_placeholder:'Title, artist, or notes',song_load:'LOAD',song_delete:'DELETE',song_delete_confirm:'Delete this song?',song_empty:'No saved songs yet. Name the current setup and save it here.',song_no_results:'No songs match this search.',song_required:'Enter a song title.'});
+Object.assign(I18N.cs,{n_songs:'SKLADBY',song_workspace:'KNIHOVNA PROJEKTU',song_count_label:'uložených skladeb',song_editor:'DETAILY SKLADBY',song_title:'Název',song_artist:'Interpret',song_notes:'Poznámka',song_current:'AKTUÁLNÍ NASTAVENÍ METRONOMU',song_save:'ULOŽIT SKLADBU',song_update:'AKTUALIZOVAT SKLADBU',song_new:'NOVÁ SKLADBA',song_storage:'Skladby se ukládají jen v tomto prohlížeči a zařízení.',song_library:'KNIHOVNA',song_hint:'Načtením obnovíš tempo a rytmické nastavení skladby.',song_search_label:'Hledat',song_search_placeholder:'Název, interpret nebo poznámka',song_load:'NAČÍST',song_delete:'SMAZAT',song_delete_confirm:'Smazat tuto skladbu?',song_empty:'Zatím tu nejsou skladby. Pojmenuj aktuální nastavení a ulož ho.',song_no_results:'Žádná skladba neodpovídá hledání.',song_required:'Zadej název skladby.'});
 I18N.en.pwa_install='INSTALL';
 I18N.cs.pwa_install='INSTALOVAT';
 I18N.en.pwa_ios='To install on iPhone: open Share, then Add to Home Screen.';
@@ -149,9 +151,11 @@ function build(){
 function applyLang(){
  document.documentElement.lang=S.lang;
  $$('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
- $('#nav').innerHTML=['metronome','training','patterns','presets','history','settings'].map(k=>`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${tr('n_'+k)}</span></button>`).join('');
+ $('#nav').innerHTML=['metronome','training','patterns','presets','songs','history','settings'].map(k=>`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${tr('n_'+k)}</span></button>`).join('');
  $('#subbtns').innerHTML=Object.keys(SUBS).map(k=>`<button data-k="${k}" aria-label="${tr('sh_'+k)}">${noteSvg(k)}<small>${tr('sh_'+k)}</small></button>`).join('');
  $$('.snd').forEach(e=>e.innerHTML=Object.keys(SOUNDS).map(k=>`<option value="${k}">${tr('snd_'+k)}</option>`).join(''));
+ $('#song-search').placeholder=tr('song_search_placeholder');
+ $('#song-save').textContent=tr($('#song-id').value?'song_update':'song_save');
  $('#play').textContent=tr(running?'stop':'start');$('#pause').textContent=tr(paused?'resume':'pause');
  if(!running)$('#measure').textContent=tr('bar')+' –';
  if(!T.active)$('#tstat').textContent=tr('idle');
@@ -179,7 +183,7 @@ function setSub(k){S.sub=k;S.pattern=Array(SUBS[k][0]).fill(1);sync();persist();
 function setSig(n,d){S.num=clamp(+n||4,1,16);S.den=+d||4;sync();persist();}
 let curTab='metronome';
 function showTab(k){curTab=k;$$('.tab').forEach(x=>x.classList.toggle('on',x.id===k));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
- if(k==='presets')listPresets();if(k==='history')listHistory();if(k==='training')showLevels();}
+ if(k==='presets')listPresets();if(k==='songs')listSongs();if(k==='history')listHistory();if(k==='training')showLevels();}
 $('#nav').onclick=e=>{const button=e.target.closest('button[data-t]');if(button)showTab(button.dataset.t);};
 $('#s-lang').onchange=e=>{S.lang=e.target.value;applyLang();persist();};
 $('#s-theme').onchange=e=>{if(e.target.value==='custom')S.theme.c={...themeColors()};S.theme.name=e.target.value;applyTheme();syncTheme();persist();};
@@ -281,6 +285,82 @@ $('#prlist').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const P=getPres
  if(a==='cat'){const n=prompt(tr('category'),p.cat||'General');if(n)p.cat=n;}
  if(a==='del'&&confirm(tr('c_del')))P.splice(i,1);
  store('pm.presets',P);listPresets();};
+
+/* ---------- Song library ---------- */
+function songSnapshot(){
+ return {bpm:Math.round(S.bpm),num:S.num,den:S.den,sub:S.sub,pattern:[...S.pattern],
+  snd:{...S.snd},vol:{...S.vol},countIn:S.countIn};
+}
+function applySongSnapshot(d){
+ if(running)stop();
+ Object.assign(S,{bpm:d.bpm,num:d.num,den:d.den,sub:d.sub,pattern:Array.isArray(d.pattern)?[...d.pattern]:[1]});
+ if(d.snd)S.snd={...S.snd,...d.snd};if(d.vol)S.vol={...S.vol,...d.vol};S.countIn=d.countIn||0;
+ sync();persist();
+}
+function songSetupText(d){
+ return `${d.bpm} BPM · ${d.num}/${d.den} · ${tr('sh_'+d.sub)}`;
+}
+function resetSongEditor(){
+ $('#song-id').value='';$('#song-title').value='';$('#song-artist').value='';$('#song-notes').value='';
+ $('#song-save').textContent=tr('song_save');$('#song-title').focus();listSongs();
+}
+function listSongs(){
+ const all=LS('pm.songs',[]),songs=Array.isArray(all)?all:[];
+ const query=$('#song-search').value.trim().toLocaleLowerCase();
+ const visible=songs.filter(s=>`${s.title} ${s.artist||''} ${s.notes||''}`.toLocaleLowerCase().includes(query))
+  .sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+ $('#song-count').textContent=songs.length;
+ $('#song-snapshot').textContent=songSetupText(songSnapshot());
+ const list=$('#song-list');list.innerHTML='';
+ if(!visible.length){
+  const empty=document.createElement('p');empty.className='song-empty';
+  empty.textContent=songs.length?tr('song_no_results'):tr('song_empty');list.append(empty);return;
+ }
+ visible.forEach(song=>{
+  const card=document.createElement('article');card.className='song-card';
+  if(song.id===$('#song-id').value)card.classList.add('editing');
+  const info=document.createElement('div');info.className='song-info';
+  const title=document.createElement('h3');title.textContent=song.title;info.append(title);
+  if(song.artist){const artist=document.createElement('p');artist.className='song-artist';artist.textContent=song.artist;info.append(artist);}
+  if(song.notes){const notes=document.createElement('p');notes.className='song-note';notes.textContent=song.notes;info.append(notes);}
+  const meta=document.createElement('div');meta.className='song-meta';
+  const bpm=document.createElement('strong');bpm.textContent=song.data.bpm;meta.append(bpm);
+  const unit=document.createElement('span');unit.textContent='BPM';meta.append(unit);
+  const meter=document.createElement('span');meter.textContent=`${song.data.num}/${song.data.den}`;meta.append(meter);
+  const sub=document.createElement('span');sub.textContent=tr('sh_'+song.data.sub);meta.append(sub);
+  const actions=document.createElement('div');actions.className='song-actions';
+  [['load','song_load'],['delete','song_delete']].forEach(([action,label])=>{
+   const button=document.createElement('button');button.type='button';button.dataset.songAction=action;
+   button.dataset.songId=song.id;button.textContent=tr(label);actions.append(button);
+  });
+  card.append(info,meta,actions);list.append(card);
+ });
+}
+$('#song-save').onclick=()=>{
+ const title=$('#song-title');if(!title.value.trim()){title.focus();title.reportValidity();return;}
+ const songs=LS('pm.songs',[]),list=Array.isArray(songs)?songs:[];
+ const now=Date.now(),id=$('#song-id').value||`${now}-${Math.random().toString(36).slice(2,8)}`;
+ const previous=list.find(s=>s.id===id);
+ const song={id,title:title.value.trim(),artist:$('#song-artist').value.trim(),notes:$('#song-notes').value.trim(),
+  data:songSnapshot(),createdAt:previous?.createdAt||now,updatedAt:now};
+ const index=list.findIndex(s=>s.id===id);if(index<0)list.unshift(song);else list[index]=song;
+ store('pm.songs',list);$('#song-id').value=id;$('#song-save').textContent=tr('song_update');listSongs();
+};
+$('#song-clear').onclick=resetSongEditor;
+$('#song-search').oninput=listSongs;
+$('#song-list').onclick=e=>{
+ const button=e.target.closest('button[data-song-action]');if(!button)return;
+ const songs=LS('pm.songs',[]),list=Array.isArray(songs)?songs:[],index=list.findIndex(s=>s.id===button.dataset.songId);
+ if(index<0)return;
+ const song=list[index];
+ if(button.dataset.songAction==='load'){
+  $('#song-id').value=song.id;$('#song-title').value=song.title;$('#song-artist').value=song.artist||'';$('#song-notes').value=song.notes||'';
+  $('#song-save').textContent=tr('song_update');applySongSnapshot(song.data);showTab('metronome');
+ }
+ if(button.dataset.songAction==='delete'&&confirm(tr('song_delete_confirm'))){
+  list.splice(index,1);store('pm.songs',list);if($('#song-id').value===song.id)resetSongEditor();listSongs();
+ }
+};
 
 /* ---------- Init ---------- */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running&&!paused&&ctx.state==='suspended')ctx.resume();});
