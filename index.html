@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AB-Metronome">
+<title>AB-Metronome</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><b>AB-<span>METRONOME</span></b><button id="pwa-install" hidden data-i="pwa_install"></button></div></header>
+<main>
+<section id="metronome" class="tab on">
+ <div id="bpmbox"><button data-d="-5">−5</button><button data-d="-1">−</button><input id="bpm" type="number" min="20" max="300" inputmode="numeric"><button data-d="1">+</button><button data-d="5">+5</button></div>
+ <div class="c" id="status"></div>
+ <input id="slider" type="range" min="20" max="300">
+ <div id="beats"></div><div id="subs"></div><div class="c" id="measure"></div>
+ <div class="row"><button id="play" class="big"></button><button id="pause"></button><button id="tap" data-i="tap"></button></div>
+ <div class="grid">
+  <label><span data-i="lbl_sig"></span><select id="sig"></select></label>
+  <label><span data-i="lbl_custom"></span><span><input id="num" type="number" min="1" max="16" style="width:45%"> / <select id="den" style="width:40%"><option>2<option>4<option>8<option>16</select></span></label>
+  <label><span data-i="lbl_countin"></span><input id="countin" type="number" min="0" max="16"></label>
+ </div>
+ <div class="subbtns" id="subbtns"></div>
+</section>
+<section id="training" class="tab">
+ <label><span data-i="lbl_mode"></span><select id="t-mode"><option value="steps" data-i="m_steps"><option value="ramp" data-i="m_ramp"><option value="pyramid" data-i="m_pyr"></select></label>
+ <div class="grid">
+  <label><span data-i="lbl_tstart"></span><input id="t-start" type="number" value="100"></label>
+  <label><span data-i="lbl_ttarget"></span><input id="t-target" type="number" value="180"></label>
+  <label><span data-i="lbl_tinc"></span><input id="t-inc" type="number" value="5"></label>
+  <label><span data-i="lbl_tevery"></span><input id="t-every" type="number" value="4"></label>
+  <label><span data-i="lbl_tunit"></span><select id="t-unit"><option value="bars" data-i="u_bars"><option value="sec" data-i="u_sec"></select></label>
+  <label><span data-i="lbl_treps"></span><input id="t-reps" type="number" value="1"></label>
+  <label><span data-i="lbl_tdur"></span><input id="t-dur" type="number" value="120"></label>
+  <label><span data-i="lbl_tcount"></span><input id="t-count" type="checkbox" checked></label>
+ </div>
+ <div id="levels"></div><div class="c" id="tstat"></div>
+ <div class="row"><button id="tstart" class="big" data-i="tstart"></button><button id="tstop" data-i="tstop"></button></div>
+</section>
+<section id="patterns" class="tab">
+ <p data-i="p_help"></p><div id="steps"></div>
+ <div class="row"><button id="pprev" data-i="pprev"></button><button id="psave" data-i="psave"></button></div><div id="plist"></div>
+</section>
+<section id="presets" class="tab"><div class="row"><button id="pr-save" data-i="pr_save"></button></div><div id="prlist"></div></section>
+<section id="history" class="tab"><div class="row"><button id="hclear" data-i="hclear"></button></div><div id="hlist"></div></section>
+<section id="settings" class="tab">
+ <h3 class="c" data-i="h_look"></h3>
+ <div class="grid">
+  <label><span data-i="lbl_lang"></span><select id="s-lang"><option value="cs">Čeština<option value="en">English</select></label>
+  <label><span data-i="lbl_theme"></span><select id="s-theme"><option value="graphite" data-i="th_graphite"><option value="black" data-i="th_black"><option value="light" data-i="th_light"><option value="custom" data-i="th_custom"></select></label>
+  <label><span data-i="lbl_cacc"></span><input id="c-accent" type="color"></label>
+  <label><span data-i="lbl_cbg"></span><input id="c-bg" type="color"></label>
+  <label><span data-i="lbl_cpanel"></span><input id="c-panel" type="color"></label>
+  <label><span data-i="lbl_ctext"></span><input id="c-text" type="color"></label>
+  <label><span data-i="lbl_glass"></span><input id="s-glass" type="checkbox"></label>
+  <label><span data-i="lbl_anim"></span><input id="s-anim" type="checkbox"></label>
+ </div>
+ <h3 class="c" data-i="h_audio"></h3>
+ <div class="grid">
+  <label><span data-i="lbl_master"></span><input id="s-master" type="range" max="1" step=".01"></label>
+  <label><span data-i="lbl_accentv"></span><input id="s-accent" type="range" max="1" step=".01"></label>
+  <label><span data-i="lbl_subv"></span><input id="s-sub" type="range" max="1" step=".01"></label>
+  <label><span data-i="lbl_first"></span><select id="s-first" class="snd"></select></label>
+  <label><span data-i="lbl_beat"></span><select id="s-beat" class="snd"></select></label>
+  <label><span data-i="lbl_subs"></span><select id="s-subs" class="snd"></select></label>
+  <label><span data-i="lbl_tap"></span><input id="s-tap" type="number" min="2" max="8"></label>
+  <label><span data-i="lbl_auto"></span><input id="s-auto" type="checkbox"></label>
+  <label><span data-i="lbl_dbpm"></span><input id="s-dbpm" type="number"></label>
+ </div>
+ <div class="row"><button id="sreset" data-i="sreset"></button></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<script src="script.js"></script></body></html>
