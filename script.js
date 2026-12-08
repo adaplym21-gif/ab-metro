@@ -36,6 +36,10 @@ I18N.en.pwa_install='INSTALL';
 I18N.cs.pwa_install='INSTALOVAT';
 I18N.en.pwa_ios='To install on iPhone: open Share, then Add to Home Screen.';
 I18N.cs.pwa_ios='Pro instalaci na iPhonu: otevřete Sdílet a zvolte Přidat na plochu.';
+I18N.en.pwa_local='To install on a PC, open the app from an HTTPS website. A page opened directly from this ZIP cannot be installed.';
+I18N.cs.pwa_local='Pro instalaci do PC otevři aplikaci z webové HTTPS adresy. Stránku otevřenou přímo z tohoto ZIPu nelze nainstalovat.';
+I18N.en.pwa_browser='If no install prompt appears, use your browser menu to install the app or create a shortcut.';
+I18N.cs.pwa_browser='Pokud se instalace nenabídne, použij nabídku prohlížeče a zvol instalaci aplikace nebo vytvoření zástupce.';
 const tr=k=>(I18N[S.lang]||I18N.en)[k]??I18N.en[k]??k;
 
 /* ---------- Audio ---------- */
@@ -379,8 +383,12 @@ pwaInstall.onclick=async()=>{
   await pwaPrompt.userChoice;
   pwaPrompt=null;
   pwaInstall.hidden=true;
- }else{
+ }else if(isIos&&!isStandalone){
   alert(tr('pwa_ios'));
+ }else if(location.protocol==='file:'){
+  alert(tr('pwa_local'));
+ }else{
+  alert(tr('pwa_browser'));
  }
 };
 const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
